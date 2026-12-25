@@ -19,7 +19,7 @@ Commercial licenses help support continued development, maintenance, and new fea
 </div>
 
 > [!IMPORTANT] 🎉 Special Launch Offer 🎉
-> Use coupon code `EARLY20` during checkout to receive **20% discount** on your license purchase.
+> Use coupon code `SWEET20` during checkout to receive **20% discount** on your license purchase.
 
 
 ## Frequently Asked Questions
