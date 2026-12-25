@@ -130,7 +130,7 @@ Featuring official React and Vue 3 adapters, modular themes, and a fluent API, i
           {
             type: 'PAID',
             name: 'Commercial',
-            price: '$49',
+            price: '$48',
             period: 'one-time for V1',
             description: 'For developers building proprietary (closed-source) applications, commercial applications, or client project not licensed under the GPLv3.',
             link: 'https://techlaboratory.gumroad.com/l/smart-wizard-v1-single',
@@ -211,7 +211,7 @@ Whether you’re building a simple step form or a complex workflow, Smart Wizard
           {
             type: 'PAID',
             name: 'Commercial',
-            price: '$29',
+            price: '$27',
             period: 'one-time for V7',
             description: 'For developers building proprietary (closed-source) applications, commercial applications, or client projects.',
             link: 'https://techlaboratory.gumroad.com/l/jquery-smart-wizard-v7-single',
