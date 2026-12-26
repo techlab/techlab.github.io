@@ -191,7 +191,8 @@ Featuring official React and Vue 3 adapters, 12 modular themes, auto-progress ro
           { icon: '⏱️', title: 'Auto Progress', description: 'Automatic tab rotation with configurable interval, looping, and pause-on-hover/focus' },
           { icon: '🛠️', title: 'Fluent Tab API', description: 'Clean, chainable API for single or bulk tab state manipulation and loading overlay control' },
           { icon: '📜', title: 'MIT Licensed', description: 'Completely free for personal, open-source, and commercial projects under the MIT license' },
-        ]
+        ],
+        screenshot: '/media/smart-tab/v1/screens-banner.png'
       }
     }
   },
