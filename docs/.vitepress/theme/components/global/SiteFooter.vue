@@ -31,6 +31,11 @@ const currentYear = computed(() => new Date().getFullYear())
                 Smart Wizard
               </a>
             </li>
+            <li>
+              <a :href="withBase('/smart-tab/')" class="tl-footer-link">
+                Smart Tab
+              </a>
+            </li>
             <li><a :href="withBase('/jquery-smartwizard/')" class="tl-footer-link">jQuery Smart Wizard</a></li>
             <li><a :href="withBase('/jquery-smartcart/')" class="tl-footer-link">jQuery Smart Cart</a></li>
             <li><a :href="withBase('/jquery-smarttab/')" class="tl-footer-link">jQuery Smart Tab</a></li>

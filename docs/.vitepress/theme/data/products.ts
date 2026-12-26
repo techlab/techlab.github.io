@@ -149,6 +149,53 @@ Featuring official React and Vue 3 adapters, modular themes, and a fluent API, i
     }
   },
   {
+    id: 'smart-tab',
+    name: 'Smart Tab',
+    title: 'Smart Tab',
+    tagline: 'Modern, framework-agnostic tab component with React & Vue support',
+    description: `A next-generation, extensible tab component built for modern web applications and released under the MIT license.
+The continuation of jQuery SmartTab, rebuilt from the ground up in standalone TypeScript with zero runtime dependencies, Smart Tab provides a lightweight, accessible, and themeable solution for organizing content into clean horizontal or vertical tabs.
+Featuring official React and Vue 3 adapters, 12 modular themes, auto-progress rotation, and a fluent API, it brings flexibility and simplicity to any stack.`,
+    category: 'Component',
+    tags: ['TypeScript', 'JavaScript', 'React', 'Vue'],
+    featured: false,
+    repository: 'https://github.com/techlab/smart-tab',
+    npm: '@smart-tab/core',
+    versions: ['v1'],
+    metrics: [
+      { label: 'Runtime Dependencies', value: '0', description: 'Pure TypeScript core' },
+      { label: 'Framework Adapters', value: '3+', description: 'Vanilla, React & Vue 3' },
+      { label: 'Themes Included', value: '12', description: 'Basic, Elite, Pills, Deck & more' },
+      { label: 'License', value: 'MIT', description: 'Free & open-source forever' }
+    ],
+    showOnHome: true,
+    versionData: {
+      'v1': {
+        subMenu: [
+          { type: 'home', title: 'Overview', link: '/smart-tab/v1/' },
+          { type: 'demo', title: 'Demo', link: '/smart-tab/v1/demo' },
+          { type: 'docs', title: 'Documentation', link: '/smart-tab/v1/docs' },
+        ],
+        features: [
+          { icon: '⚡', title: 'Zero Dependencies', description: 'Zero runtime dependencies, written in TypeScript with full type declarations' },
+          { icon: '⚛️', title: 'Official Adapters', description: 'First-class support for React (hooks + Context) and Vue 3 composables' },
+          { icon: '✨', title: 'Framework Agnostic', description: 'Framework-agnostic core engine that works anywhere on the modern web' },
+          { icon: '♿', title: 'Fully Accessible', description: 'Semantic ARIA tablist/tabpanel roles and full keyboard navigation (Arrow, Home, End)' },
+          { icon: '🎭', title: '12 Modular Themes', description: 'Basic, Elite, Pills, Brick, Forge, Blocks, Segmented, Soft, Cards, Minimal, Folders, and Deck' },
+          { icon: '🎨', title: 'Color Customization', description: '11 built-in color presets and automatic, light, and dark color-scheme support via CSS variables' },
+          { icon: '📐', title: 'Layout Flexibility', description: 'Horizontal and vertical layouts with justified tab toggle and mobile auto-stacking' },
+          { icon: '🌀', title: 'Rich Transitions', description: 'Built-in effects (fade, slideHorizontal, slideVertical, slideSwing, paging) and Animate.css support' },
+          { icon: '🏷️', title: 'Tab States', description: 'Built-in state management for active, disabled, hidden, error, and warning tabs' },
+          { icon: '🔌', title: 'Lifecycle Extensions', description: 'Extensible hook system with official touch swipe and URL hash / browser history extensions' },
+          { icon: '⏳', title: 'Async Loading', description: 'Dynamic on-demand tab panel loading via the contentLoader callback' },
+          { icon: '⏱️', title: 'Auto Progress', description: 'Automatic tab rotation with configurable interval, looping, and pause-on-hover/focus' },
+          { icon: '🛠️', title: 'Fluent Tab API', description: 'Clean, chainable API for single or bulk tab state manipulation and loading overlay control' },
+          { icon: '📜', title: 'MIT Licensed', description: 'Completely free for personal, open-source, and commercial projects under the MIT license' },
+        ]
+      }
+    }
+  },
+  {
     id: 'jquery-smartwizard',
     name: 'jQuery Smart Wizard',
     title: 'jQuery Smart Wizard',

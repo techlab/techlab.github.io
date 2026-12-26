@@ -23,6 +23,7 @@ export const EXACT_REDIRECTS: Record<string, string> = {
   '/article': '/articles/',
   // Safeguards for clean URLs without trailing slash
   '/smart-wizard': '/smart-wizard/',
+  '/smart-tab': '/smart-tab/',
   '/jquery-smartwizard': '/jquery-smartwizard/',
   '/jquery-smartcart': '/jquery-smartcart/',
   '/jquery-smarttab': '/jquery-smarttab/',
@@ -47,6 +48,7 @@ export const QUERY_PRODUCT_REDIRECTS: Record<string, string> = {
   'react-smarttab': '/react-smart-tab/',
   copify: '/copify/',
   'smart-wizard': '/smart-wizard/',
+  'smart-tab': '/smart-tab/',
   'create-jquery-plugin': '/create-jquery-plugin/',
 }
 

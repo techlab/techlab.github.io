@@ -18,6 +18,10 @@
         "vitepress": "^1.0.0-next.0"
     },
     "dependencies": {
+        "@smart-tab/core": "^1.0.0",
+        "@smart-tab/extension-swipe": "^1.0.0",
+        "@smart-tab/extension-url-hash": "^1.0.0",
+        "@smart-tab/ui": "^1.0.0",
         "@smart-wizard/core": "^1.0.1",
         "@smart-wizard/extension-swipe": "^1.0.1",
         "@smart-wizard/extension-url-hash": "^1.0.1",
