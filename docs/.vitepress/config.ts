@@ -23,6 +23,7 @@ export default defineConfig({
                 text: 'Components',
                 items: [
                     { text: 'Smart Wizard', link: '/smart-wizard/', rel: 'smart-wizard' },
+                    { text: 'Smart Tab', link: '/smart-tab/', rel: 'smart-tab' },
                     { text: 'Copify JS', link: '/copify/', rel: 'copify' },
                     { text: 'React Smart Tab', link: '/react-smart-tab/', rel: 'react-smart-tab' }
                 ]
