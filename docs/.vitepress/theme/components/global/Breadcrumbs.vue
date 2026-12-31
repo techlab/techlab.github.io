@@ -24,6 +24,9 @@ const items = computed<BreadcrumbItem[]>(() => {
   let accumulated = ''
   for (const seg of segments) {
     accumulated += `/${seg}`
+    if (routeData.value?.pageType === 'article' && seg === 'posts') {
+      continue
+    }
     let label = seg.replace(/-/g, ' ')
     label = label.charAt(0).toUpperCase() + label.slice(1)
 

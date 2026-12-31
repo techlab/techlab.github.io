@@ -71,7 +71,6 @@ onMounted(() => {
           <h2 class="tl-notfound-subtitle">Things have changed a little!</h2>
           <p class="tl-notfound-desc">
             Looks like you're visiting from an old link. <br>
-            We've moved things around and given TechLaboratory a fresh new home since then.
             Explore our products below to find what you need.
           </p>
 
@@ -128,11 +127,9 @@ onMounted(() => {
 
 .tl-notfound-hero {
   text-align: center;
-  /* max-width: 920px; */
-  margin: 0 auto 4rem;
+  margin: 2rem auto 0rem;
   padding: 2.5rem 1.5rem;
-  border-radius: var(--tl-radius-xl, 1rem);
-  /* background-color: var(--tl-surface); */
+  border-radius: .5rem;
   border: 1px solid var(--tl-border);
 }
 
@@ -142,8 +139,8 @@ onMounted(() => {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-bottom: 3rem;
-  color: var(--tl-border);
+  margin-bottom: 2rem;
+  color: #7d7d7d;
 }
 
 .tl-notfound-code {
@@ -152,17 +149,13 @@ onMounted(() => {
   font-weight: 800;
   line-height: 1;
   margin-bottom: 0.75rem;
-  color: var(--tl-border);
-  /* background: var(--tl-brand-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text; */
+  color: #7d7d7d;
 }
 
 .tl-notfound-title {
   font-size: clamp(1.75rem, 3.5vw, 2.25rem);
   font-weight: 800;
-  color: var(--tl-text-primary);
+  color: #c2c2c2;
   margin: 0.5rem 0 1rem;
   line-height: 1.2;
 }
@@ -170,7 +163,7 @@ onMounted(() => {
 .tl-notfound-subtitle {
   font-size: clamp(0.75rem, 3.5vw, 1.25rem);
   font-weight: 700;
-  color: var(--tl-brand-glow);
+  color: #c2c2c2;
   margin: 0.5rem 0 1rem;
   line-height: 1.2;
 }

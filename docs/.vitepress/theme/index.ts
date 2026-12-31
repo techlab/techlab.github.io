@@ -32,6 +32,8 @@ import PricingTable from './components/pricing/PricingTable.vue'
 import ArticleCard from './components/articles/ArticleCard.vue'
 import FeaturedArticle from './components/articles/FeaturedArticle.vue'
 import ArticleList from './components/articles/ArticleList.vue'
+import ArticleListing from './components/articles/ArticleListing.vue'
+import ArticleDetail from './components/articles/ArticleDetail.vue'
 
 // Tools Components
 // import ToolCard from './components/tools/ToolCard.vue'
@@ -75,6 +77,8 @@ export default {
     app.component('ArticleCard', ArticleCard)
     app.component('FeaturedArticle', FeaturedArticle)
     app.component('ArticleList', ArticleList)
+    app.component('ArticleListing', ArticleListing)
+    app.component('ArticleDetail', ArticleDetail)
 
     // Tools
     // app.component('ToolCard', ToolCard)

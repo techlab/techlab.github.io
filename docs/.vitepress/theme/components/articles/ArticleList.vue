@@ -35,6 +35,16 @@ const filteredArticles = computed(() => {
 
     <!-- Filter & Search Controls -->
     <div class="tl-articles-controls">
+      <!-- Search Input -->
+      <div class="tl-article-search">
+        <input
+          v-model="searchQuery"
+          type="search"
+          placeholder="Search articles..."
+          class="tl-art-search-input"
+        />
+      </div>
+
       <!-- Tag Pills -->
       <div class="tl-article-tags-bar">
         <button
@@ -49,15 +59,7 @@ const filteredArticles = computed(() => {
         </button>
       </div>
 
-      <!-- Search Input -->
-      <div class="tl-article-search">
-        <input
-          v-model="searchQuery"
-          type="search"
-          placeholder="Search engineering articles..."
-          class="tl-art-search-input"
-        />
-      </div>
+      
     </div>
 
     <!-- Article Grid -->
@@ -122,6 +124,7 @@ const filteredArticles = computed(() => {
 
 .tl-article-search {
   min-width: 260px;
+  width: 100%;
 }
 
 .tl-art-search-input {

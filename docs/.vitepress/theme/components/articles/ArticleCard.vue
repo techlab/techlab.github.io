@@ -58,10 +58,6 @@ defineProps<{
   transition: transform var(--tl-transition-smooth);
 }
 
-.tl-article-card:hover .tl-acard-cover {
-  transform: scale(1.04);
-}
-
 .tl-acard-body {
   padding: 1.5rem;
   display: flex;

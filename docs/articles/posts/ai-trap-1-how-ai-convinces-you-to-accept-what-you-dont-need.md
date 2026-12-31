@@ -3,6 +3,7 @@ title: "AI Trap #1 — How AI Convinces You to Accept What You Don't Need"
 description: An architectural reflection on modern AI generation, feature bloat, and the importance of intentional simplicity in software engineering.
 date: 2026-10-20
 author: Dipu Rajendran
+cover: /media/articles/ai-trap1.webp
 tags:
   - AI
   - Software Engineering
@@ -11,8 +12,6 @@ featured: true
 ---
 
 # AI Trap #1 — How AI Convinces You to Accept What You Don't Need
-
-*Published on October 20, 2026 • By Dipu Rajendran • 6 min read*
 
 ---
 
