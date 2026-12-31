@@ -1,0 +1,47 @@
+# TechLaboratory
+
+> Open-source UI components, jQuery plugins, and developer utilities built by Dipu Rajendran. Primary documentation and demos are hosted at https://techlaboratory.net.
+
+Modern components are built in TypeScript with zero runtime dependencies and official React and Vue 3 adapters. Legacy jQuery plugin versions remain online for existing projects, while search indexing focuses on the latest release of each product.
+
+## Modern Components
+
+- [Smart Wizard](https://techlaboratory.net/smart-wizard/): Modern, framework-agnostic multi-step wizard component (v1) with React and Vue 3 adapters, modular themes, and WAI-ARIA accessibility. Dual-licensed (open-source & commercial).
+  - [Smart Wizard Docs](https://techlaboratory.net/smart-wizard/v1/docs): Installation, options, methods, events, extensions, React & Vue 3 adapters.
+  - [Smart Wizard Demos](https://techlaboratory.net/smart-wizard/v1/demos): Interactive theme, layout, color preset, and transition playground.
+  - [Smart Wizard Pricing](https://techlaboratory.net/smart-wizard/v1/pricing): Open-source (GPLv3) and commercial license options.
+- [Smart Tab](https://techlaboratory.net/smart-tab/): Modern, framework-agnostic tab component (v1) with 12 themes, auto-progress, and React & Vue 3 adapters. MIT licensed.
+  - [Smart Tab Docs](https://techlaboratory.net/smart-tab/v1/docs): Installation, API reference, extensions, and framework adapters.
+  - [Smart Tab Demo](https://techlaboratory.net/smart-tab/v1/demo): Interactive live demo with all themes, color presets, and transitions.
+- [Copify JS](https://techlaboratory.net/copify/): Lightweight, zero-dependency clipboard utility library (v0) with Async Clipboard API support and fallback handling. MIT licensed.
+  - [Copify JS Docs](https://techlaboratory.net/copify/v0/docs): Installation and usage examples.
+  - [Copify JS License](https://techlaboratory.net/copify/v0/license): MIT license details.
+- [React Smart Tab](https://techlaboratory.net/react-smart-tab/): Declarative React tab component (v2) with multiple themes and horizontal/vertical layouts. MIT licensed.
+  - [React Smart Tab Docs](https://techlaboratory.net/react-smart-tab/v2/docs): Installation and component usage.
+
+## jQuery Plugins & Tooling
+
+- [jQuery Smart Wizard](https://techlaboratory.net/jquery-smartwizard/): TypeScript-powered step wizard plugin for jQuery (v7) with responsive themes, transitions, validation hooks, Ajax loading, and RTL support. Dual-licensed (open-source & commercial).
+  - [jQuery Smart Wizard v7 Docs](https://techlaboratory.net/jquery-smartwizard/v7/docs): Installation, CDN links, options, events, and API reference.
+  - [jQuery Smart Wizard v7 Demo](https://techlaboratory.net/jquery-smartwizard/v7/demo): Live interactive examples.
+  - [jQuery Smart Wizard v7 Pricing](https://techlaboratory.net/jquery-smartwizard/v7/pricing): Open-source and commercial licensing details.
+- [jQuery Smart Cart](https://techlaboratory.net/jquery-smartcart/): Interactive jQuery shopping cart plugin (v3) with PayPal, Ajax, and form submit checkout support. MIT licensed.
+  - [jQuery Smart Cart v3 Docs](https://techlaboratory.net/jquery-smartcart/v3/docs): Setup, options, and methods.
+  - [jQuery Smart Cart v3 Demo](https://techlaboratory.net/jquery-smartcart/v3/demo): Interactive shopping cart demo.
+- [jQuery Smart Tab](https://techlaboratory.net/jquery-smarttab/): Flexible jQuery tab control plugin (v4) with themes, URL hash navigation, Ajax content loading, and auto-progress. MIT licensed.
+  - [jQuery Smart Tab v4 Docs](https://techlaboratory.net/jquery-smarttab/v4/docs): Installation, options, and events.
+  - [jQuery Smart Tab v4 Demo](https://techlaboratory.net/jquery-smarttab/v4/demo): Interactive tab demo.
+- [create-jquery-plugin](https://techlaboratory.net/create-jquery-plugin/): CLI tool (v1) for scaffolding modern jQuery plugin projects with preconfigured build and testing tools. MIT licensed.
+  - [create-jquery-plugin Docs](https://techlaboratory.net/create-jquery-plugin/v1/docs): CLI usage and configuration guide.
+
+## Documentation & Resources
+
+- [About TechLaboratory](https://techlaboratory.net/about): Project mission, products, and author details.
+- [Privacy Policy](https://techlaboratory.net/privacy): Privacy and cookie practices.
+- [XML Sitemap](https://techlaboratory.net/sitemap.xml): Canonical, indexable URLs for TechLaboratory.
+- [GitHub](https://github.com/techlab): Source code repositories and issue trackers.
+- [npm Packages](https://www.npmjs.com/~dipuraj): Published npm packages.
+
+## Optional
+
+- Legacy Versions: Older unmaintained versions (`jquery-smartwizard` v2/v4/v5/v6, `jquery-smartcart` v2, `jquery-smarttab` v2/v3) remain accessible at their versioned URLs for backwards-compatibility reference, but are marked `noindex, follow` and excluded from `sitemap.xml` in favor of the latest releases linked above.

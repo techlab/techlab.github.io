@@ -1,9 +1,75 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type HeadConfig } from 'vitepress'
 import { fileURLToPath, URL } from 'node:url'
+import { products } from './theme/data/products'
 
 // Get Google Analytics ID from environment variable
 const GA_TAG_ID = process.env.VITE_GA_TAG_ID ?? 'XXX1'
 const GA_CLIENT_ID = process.env.VITE_GA_CLIENT_ID ?? 'XXX2'
+
+const SITE_HOSTNAME = 'https://techlaboratory.net'
+
+// Build version indexing metadata from products.ts (single source of truth).
+// For each product, versions[0] is the latest release; remaining entries are legacy versions.
+const latestVersionOverviewPaths = new Set<string>()
+const legacyVersionPrefixes: string[] = []
+const frontmatterNoindexPaths = new Set<string>()
+
+for (const product of products) {
+    const [latestVersion, ...legacyVersions] = product.versions
+    if (latestVersion) {
+        // Product root index.md includes ./<latest>/index.md verbatim, so canonicalize
+        // the versioned overview page back to the versionless product root.
+        latestVersionOverviewPaths.add(`/${product.id}/${latestVersion}/`)
+    }
+    for (const legacyVersion of legacyVersions) {
+        legacyVersionPrefixes.push(`/${product.id}/${legacyVersion}/`)
+    }
+}
+
+function toRoutePath(relativePath: string): string {
+    const normalized = relativePath.replace(/\\/g, '/').replace(/^\/+/, '')
+    if (!normalized || normalized === 'index.md') return '/'
+    if (normalized.endsWith('/index.md')) {
+        return `/${normalized.slice(0, -'index.md'.length)}`
+    }
+    return `/${normalized.replace(/\.md$/, '')}`
+}
+
+function normalizeWithTrailingSlash(routePath: string): string {
+    return routePath.endsWith('/') ? routePath : `${routePath}/`
+}
+
+function isLatestVersionOverview(routePath: string): boolean {
+    return latestVersionOverviewPaths.has(normalizeWithTrailingSlash(routePath))
+}
+
+function isLegacyVersionPath(routePath: string): boolean {
+    const normalized = normalizeWithTrailingSlash(routePath)
+    return legacyVersionPrefixes.some(prefix => normalized.startsWith(prefix))
+}
+
+function resolveCanonicalUrl(routePath: string, customCanonical?: string): string {
+    if (typeof customCanonical === 'string' && customCanonical.trim()) {
+        const trimmed = customCanonical.trim()
+        if (/^https?:\/\//i.test(trimmed)) return trimmed
+        return `${SITE_HOSTNAME}${trimmed.startsWith('/') ? trimmed : `/${trimmed}`}`
+    }
+    if (isLatestVersionOverview(routePath)) {
+        const productId = routePath.split('/').filter(Boolean)[0]
+        return `${SITE_HOSTNAME}/${productId}/`
+    }
+    return `${SITE_HOSTNAME}${routePath}`
+}
+
+function hasHeadTag(
+    head: HeadConfig[] | undefined,
+    tagName: string,
+    attrName: string,
+    attrValue: string
+): boolean {
+    if (!Array.isArray(head)) return false
+    return head.some(([tag, attrs]) => tag === tagName && attrs?.[attrName] === attrValue)
+}
 
 export default defineConfig({
     title: 'TechLaboratory',
@@ -118,7 +184,72 @@ export default defineConfig({
         ]
     ],
     sitemap: {
-        hostname: 'https://techlaboratory.net'
+        hostname: SITE_HOSTNAME,
+        transformItems(items) {
+            return items.filter(item => {
+                const rawUrl = item.url.replace(/^\/+/, '')
+                const routePath = `/${rawUrl}`
+                const withoutSlash = routePath.replace(/\/+$/, '')
+
+                // Exclude 404 page
+                if (withoutSlash === '/404' || withoutSlash === '/404.html') return false
+                // Exclude pages explicitly marked noindex via frontmatter
+                if (frontmatterNoindexPaths.has(routePath) || frontmatterNoindexPaths.has(withoutSlash)) return false
+                // Exclude legacy/unmaintained version pages (served with noindex, follow)
+                if (isLegacyVersionPath(routePath)) return false
+                // Exclude duplicate latest-version overview pages (canonicalized to /<product>/)
+                if (isLatestVersionOverview(routePath)) return false
+
+                return true
+            })
+        }
+    },
+    transformPageData(pageData) {
+        if (pageData.isNotFound) return
+        const routePath = toRoutePath(pageData.relativePath)
+        if (pageData.frontmatter?.noindex === true) {
+            frontmatterNoindexPaths.add(routePath)
+            frontmatterNoindexPaths.add(routePath.replace(/\/+$/, ''))
+        }
+    },
+    transformHead({ pageData }) {
+        const frontmatterHead = pageData.frontmatter?.head as HeadConfig[] | undefined
+        const head: HeadConfig[] = []
+
+        if (pageData.isNotFound) {
+            if (!hasHeadTag(frontmatterHead, 'meta', 'name', 'robots')) {
+                head.push(['meta', { name: 'robots', content: 'noindex, nofollow' }])
+            }
+            return head
+        }
+
+        const routePath = toRoutePath(pageData.relativePath)
+        const isNoindex = pageData.frontmatter?.noindex === true || isLegacyVersionPath(routePath)
+        const robotsContent = typeof pageData.frontmatter?.robots === 'string'
+            ? pageData.frontmatter.robots
+            : isNoindex
+                ? 'noindex, follow'
+                : 'index, follow'
+
+        if (!hasHeadTag(frontmatterHead, 'meta', 'name', 'robots')) {
+            head.push(['meta', { name: 'robots', content: robotsContent }])
+        }
+
+        // Legacy noindex pages stay self-canonical to avoid conflicting noindex + cross-canonical signals.
+        const canonicalUrl = resolveCanonicalUrl(
+            routePath,
+            isNoindex ? undefined : pageData.frontmatter?.canonical
+        )
+
+        if (!hasHeadTag(frontmatterHead, 'link', 'rel', 'canonical')) {
+            head.push(['link', { rel: 'canonical', href: canonicalUrl }])
+        }
+
+        if (!hasHeadTag(frontmatterHead, 'meta', 'property', 'og:url')) {
+            head.push(['meta', { property: 'og:url', content: canonicalUrl }])
+        }
+
+        return head
     },
     ignoreDeadLinks: true,
     srcExclude: ['**/*bakcup*', '**/*backup*'],

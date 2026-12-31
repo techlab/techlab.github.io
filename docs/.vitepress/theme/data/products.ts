@@ -75,7 +75,7 @@ Featuring official React and Vue 3 adapters, modular themes, and a fluent API, i
     changelogLink: '/smart-wizard/changelog',
     versions: ['v1'],
     metrics: [
-      { label: 'Runtime Dependencies', value: '0', description: 'Pure TypeScript core' },
+      { label: 'Runtime Dependencies', value: '0', description: 'TypeScript core' },
       { label: 'Framework Adapters', value: '3+', description: 'Vanilla, React & Vue 3' },
       { label: 'Themes Included', value: '4', description: 'Default, Arrows, Pills, Glow' },
       { label: 'WAI-ARIA Compliance', value: '100%', description: 'Fully accessible' }
@@ -212,7 +212,7 @@ Whether you’re building a simple step form or a complex workflow, Smart Wizard
     versions: ['v7', 'v6', 'v5', 'v4', 'v2'],
     metrics: [
       { label: 'CDN Requests', value: '12M+', description: 'Monthly requests across jsDelivr & others' },
-      { label: 'NPM Downloads', value: '60K+', description: 'Every Month' },
+      { label: 'NPM Downloads', value: '40K+', description: 'Every Month' },
       { label: 'License', value: 'GPLv3', description: 'Free and open-source License' },
       { label: 'Years Maintained', value: '12+', description: 'Actively updated over the years' }
     ],

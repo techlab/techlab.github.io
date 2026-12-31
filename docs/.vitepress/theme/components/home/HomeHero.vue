@@ -85,7 +85,7 @@ const maintainedYear = computed(() => (new Date().getFullYear() - 2010))
 
             <div class="tl-stat-divider"></div>
             <div class="tl-stat-item">
-              <span class="tl-stat-val">20K+</span>
+              <span class="tl-stat-val">60K+</span>
               <span class="tl-stat-lbl">NPM Downloads Monthly</span>
             </div>
 

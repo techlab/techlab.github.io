@@ -1,0 +1,24 @@
+# TechLaboratory - https://techlaboratory.net
+# Explicitly allow search engines and AI search crawlers.
+# Note: Legacy product versions use meta robots "noindex, follow" instead of
+# Disallow rules so crawlers can fetch them, read the directive, and follow links.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://techlaboratory.net/sitemap.xml

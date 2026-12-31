@@ -1,14 +1,21 @@
 ---
 layout: product
-title: Smart Wizard Pricing & Commercial Licenses
-description: Licensing options for Smart Wizard. 100% Free MIT Open Source, plus Commercial Developer and Team options.
+title: Pricing | Smart Wizard | Modern Framework-Agnostic Multi-Step Stepper & Wizard
+description: Smart Wizard Pricing - Free and Open Source (GPLv3) and Commercial licenses for commercial projects
+head:
+  - - meta
+    - name: description
+      content: Smart Wizard Pricing - Free and Open Source (GPLv3) and Commercial licenses for commercial projects
+  - - meta
+    - name: keywords
+      content: wizard, stepper, multi-step, form, component, javascript, typescript, react, vue, smartwizard, license
 ---
 
 <div class="tl-md-container tl-md-container-mt vp-doc">
 
 # Smart Wizard - Pricing & Licensing
 
-Smart Wizard is dual-licensed: 100% Free and Open Source (GPLv3) and Commercial licenses for commercial projects.
+Smart Wizard is dual-licensed: Free and Open Source (GPLv3) and Commercial licenses for commercial projects.
 
 ---
 

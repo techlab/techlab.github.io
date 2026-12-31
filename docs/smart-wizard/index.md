@@ -1,6 +1,13 @@
 ---
 layout: product
-title: Smart Wizard — Modern Framework-Agnostic Multi-Step Stepper & Wizard
-description: Built from the ground up in TypeScript with zero runtime dependencies. Official React and Vue 3 adapters, modular themes, and fluent step APIs.
+title: Smart Wizard | Modern Framework-Agnostic Multi-Step Stepper & Wizard
+description: Smart Wizard - Multi-Step Form Wizard for React, Vue and TypeScript
+head:
+  - - meta
+    - name: description
+      content: Smart Wizard - Multi-Step Form Wizard for React, Vue and TypeScript
+  - - meta
+    - name: keywords
+      content: wizard, stepper, multi-step, form, component, javascript, typescript, react, vue, smartwizard
 ---
 <!-- @include: ./v1/index.md -->

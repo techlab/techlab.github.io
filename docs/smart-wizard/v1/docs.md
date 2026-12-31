@@ -1,14 +1,14 @@
 ---
 layout: product
-title: Documentation - Smart Wizard 
-description: A modern, framework-agnostic wizard and multi-step component for JavaScript, React, and Vue
+title: Documentation | Smart Wizard | Modern Framework-Agnostic Multi-Step Stepper & Wizard
+description: Smart Wizard Documentation - Multi-Step Form Wizard for React, Vue and TypeScript
 head:
   - - meta
     - name: description
-      content: A modern, framework-agnostic wizard and multi-step component for JavaScript, React, and Vue
+      content: Smart Wizard Documentation - Multi-Step Form Wizard for React, Vue and TypeScript
   - - meta
     - name: keywords
-      content: wizard, stepper, multi-step, form, component, javascript, typescript, react, vue, smartwizard
+      content: wizard, stepper, multi-step, form, component, javascript, typescript, react, vue, smartwizard, documentation, docs
 ---
 
 <div class="tl-md-container tl-md-container-mt vp-doc">

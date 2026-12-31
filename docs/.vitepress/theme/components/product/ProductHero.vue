@@ -20,6 +20,7 @@ const routeData = computed(() => resolveRoute(route.path))
 const product = computed(() => routeData.value?.pageData || {} as any);
 const docsLink = computed(() => product.value?.subMenu?.docs?.link || '');
 const demoLink = computed(() => product.value?.subMenu?.demo?.link || '');
+const pricingLink = computed(() => product.value?.subMenu?.pricing?.link || '');
 </script>
 
 <template>
@@ -33,11 +34,14 @@ const demoLink = computed(() => product.value?.subMenu?.demo?.link || '');
 
         <!-- Hero Actions -->
         <div class="tl-phero-actions">
-          <a v-if="docsLink" :href="withBase(docsLink)" class="tl-btn tl-btn-primary">
-            Documentation
-          </a>
           <a v-if="demoLink" :href="withBase(demoLink)" class="tl-btn tl-btn-secondary">
             Interactive Demos
+          </a>
+          <a v-if="docsLink" :href="withBase(docsLink)" class="tl-btn tl-btn-secondary">
+            Documentation
+          </a>
+          <a v-if="pricingLink" :href="withBase(pricingLink)" class="tl-btn tl-btn-secondary">
+            Pricing
           </a>
         </div>
       </div>
