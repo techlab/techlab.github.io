@@ -1,9 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute, withBase } from 'vitepress'
-import { resolveRoute, isActive } from '../../utils/route'
+import { useData, useRoute, withBase } from 'vitepress'
+import { resolveRoute } from '../../utils/route'
+
+const props = withDefaults(defineProps<{
+  maxLength?: number
+}>(), {
+  maxLength: 50
+})
 
 const route = useRoute()
+const { frontmatter, page } = useData()
 
 // Get page data reactively bound to route.path
 const routeData = computed(() => resolveRoute(route.path))
@@ -11,7 +18,13 @@ const pageData = computed(() => routeData.value?.pageData || []);
 
 interface BreadcrumbItem {
   name: string
+  fullName?: string
   url: string
+}
+
+function truncateText(text: string, maxLength: number): string {
+  if (text.length <= maxLength) return text
+  return `${text.slice(0, maxLength - 1).trimEnd()}…`
 }
 
 const items = computed<BreadcrumbItem[]>(() => {
@@ -22,15 +35,30 @@ const items = computed<BreadcrumbItem[]>(() => {
   const list: BreadcrumbItem[] = [{ name: 'Home', url: '/' }]
 
   let accumulated = ''
-  for (const seg of segments) {
+  for (let i = 0; i < segments.length; i++) {
+    const seg = segments[i]
     accumulated += `/${seg}`
+    if (routeData.value?.pageType === 'article' && seg === 'posts') {
+      continue
+    }
     let label = seg.replace(/-/g, ' ')
     label = label.charAt(0).toUpperCase() + label.slice(1)
+    let fullName: string | undefined
 
     if (routeData.value?.pageType == 'product' && seg == pageData.value?.id) {
       label = pageData.value?.name;
     } else if (routeData.value?.pageType == 'product' && seg == pageData.value?.currentVersion) {
       label = pageData.value?.currentVersion;
+    } else if (
+      routeData.value?.pageType === 'article' &&
+      !routeData.value.pageData.isIndex &&
+      i === segments.length - 1
+    ) {
+      const articleTitle = frontmatter.value?.title || page.value?.title
+      if (articleTitle) {
+        fullName = articleTitle
+        label = truncateText(articleTitle, props.maxLength)
+      }
     } else {
       if (seg === 'docs') label = 'Docs'
       if (seg === 'demos') label = 'Demos'
@@ -38,7 +66,7 @@ const items = computed<BreadcrumbItem[]>(() => {
       if (seg === 'articles') label = 'Articles'
     }
 
-    list.push({ name: label, url: `${accumulated}/` })
+    list.push({ name: label, fullName, url: `${accumulated}/` })
   }
 
   return list
@@ -63,7 +91,13 @@ const items = computed<BreadcrumbItem[]>(() => {
         >
           <span itemprop="name">{{ item.name }}</span>
         </a>
-        <span v-else class="tl-breadcrumb-current" itemprop="name" aria-current="page">
+        <span
+          v-else
+          class="tl-breadcrumb-current"
+          itemprop="name"
+          aria-current="page"
+          :title="item.fullName && item.fullName !== item.name ? item.fullName : undefined"
+        >
           {{ item.name }}
         </span>
         <meta itemprop="position" :content="String(idx + 1)" />

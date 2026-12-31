@@ -1,4 +1,5 @@
 ---
+layout: article
 title: "Designing Multi-Step Form UX: Psychology, Validation & Drop-off Prevention"
 description: How cognitive load theory, progressive disclosure, and state machine validation turn high-friction checkout and onboarding flows into high-converting experiences.
 date: 2026-10-18

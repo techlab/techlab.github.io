@@ -1,20 +1,26 @@
 ---
 layout: general
 fullWidth: true
-title: About TechLaboratory
+title: About | TechLaboratory
 description: Open-source components and practical software engineering resources for building better web applications.
-ads: false
+head:
+  - - meta
+    - name: description
+      content: Open-source components and practical software engineering resources for building better web applications.
+  - - meta
+    - name: keywords
+      content: wizard, stepper, multi-step, form, component, javascript, typescript, react, vue, smartwizard, open-source
 ---
 
 <div class="tl-md-container vp-doc">
 
 # About TechLaboratory
 
-We stands for creating and delivering free and open source products. Launched on September 2010 by [Dipu Rajendran](https://github.com/techlab), we are still keep supporting the open-source world.
+We stands for creating and delivering open source products. Launched on September 2010 by [Dipu Rajendran](https://github.com/techlab), we are still keep supporting the open-source world.
 
 ## Our Mission
 
-TechLaboratory is dedicated to creating beautiful, modern, and flexible React components and jQuery plugins with Bootstrap support. All our products are open-source and available for free.
+TechLaboratory is dedicated to creating beautiful, modern, and flexible TypeScript, React and Vue components and jQuery plugins with Bootstrap/Tailwind support.
 
 ## Our products
 
@@ -30,7 +36,8 @@ We have developed amazing React components and jQuery plugins that help develope
 ## Open Source Commitment
 
 All our products are:
-- ✓ Free and open-source
+- ✓ Open-source
+- ✓ Free for personal use / Commercial licensing for applicable commercial usage
 - ✓ Well documented
 - ✓ Actively maintained
 - ✓ Community supported

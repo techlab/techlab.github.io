@@ -1,10 +1,14 @@
 ---
-title: SmartWizard v1 - Interactive Demos
-description: Interactive showcases and variations of SmartWizard v1
+layout: product
+title: Interactive Demos | Smart Wizard | Modern Framework-Agnostic Multi-Step Stepper & Wizard
+description: Smart Wizard Interactive Demos - Multi-Step Form Wizard for React, Vue and TypeScript
 head:
   - - meta
     - name: description
-      content: Interactive showcases and variations of SmartWizard v1
+      content: Smart Wizard Demo - Multi-Step Form Wizard for React, Vue and TypeScript
+  - - meta
+    - name: keywords
+      content: wizard, stepper, multi-step, form, component, javascript, typescript, react, vue, smartwizard, documentation, docs
   - - link
     - rel: stylesheet
       href: https://cdn.jsdelivr.net/npm/@smart-wizard/ui@1.0.1/dist/smartwizard-full.min.css

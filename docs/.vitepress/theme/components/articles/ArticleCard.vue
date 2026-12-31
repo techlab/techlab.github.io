@@ -18,7 +18,6 @@ defineProps<{
         <span v-for="tag in article.tags.slice(0, 2)" :key="tag" class="tl-badge tl-badge-blue tl-badge-sm">
           {{ tag }}
         </span>
-        <span class="tl-acard-read-time">{{ article.readTime }}</span>
       </div>
 
       <h3 class="tl-acard-title">{{ article.title }}</h3>
@@ -28,6 +27,8 @@ defineProps<{
         <span class="tl-acard-author">{{ article.author }}</span>
         <span class="tl-acard-dot">•</span>
         <span class="tl-acard-date">{{ article.formattedDate }}</span>
+        <span class="tl-acard-dot">•</span>
+        <span class="tl-acard-read-time">{{ article.readTime }}</span>
       </div>
     </div>
   </a>
@@ -58,10 +59,6 @@ defineProps<{
   transition: transform var(--tl-transition-smooth);
 }
 
-.tl-article-card:hover .tl-acard-cover {
-  transform: scale(1.04);
-}
-
 .tl-acard-body {
   padding: 1.5rem;
   display: flex;
@@ -72,7 +69,8 @@ defineProps<{
 .tl-acard-tags {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: .5rem;
   margin-bottom: 0.75rem;
 }
 

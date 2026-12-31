@@ -16,8 +16,12 @@ defineProps<{
 
       <div class="tl-farticle-body">
         <div class="tl-farticle-top">
-          <span class="tl-badge tl-badge-blue">Featured Story</span>
-          <span class="tl-farticle-read">{{ article.readTime }}</span>
+          <span class="tl-badge tl-badge-emerald">Featured</span>
+          <span
+              v-for="tag in article.tags.slice(0, 3)"
+              :key="tag"
+              class="tl-badge tl-badge-blue"
+            >{{ tag }}</span>
         </div>
 
         <h2 class="tl-farticle-title">{{ article.title }}</h2>
@@ -27,6 +31,8 @@ defineProps<{
           <span class="tl-farticle-author">{{ article.author }}</span>
           <span class="tl-farticle-dot">•</span>
           <span class="tl-farticle-date">{{ article.formattedDate }}</span>
+          <span class="tl-farticle-dot">•</span>
+          <span class="tl-farticle-read">{{ article.readTime }}</span>
         </div>
 
         <div class="tl-farticle-cta">
@@ -51,7 +57,6 @@ defineProps<{
 }
 
 .tl-featured-article-card:hover {
-  transform: translateY(-2px);
   border-color: var(--tl-border-glow);
   box-shadow: var(--tl-shadow-md);
 }
@@ -101,7 +106,8 @@ defineProps<{
 .tl-farticle-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: .5rem;
   margin-bottom: 1rem;
 }
 

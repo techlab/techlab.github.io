@@ -233,7 +233,6 @@ header.VPNavBar,
 }
 
 .tl-card-interactive:hover {
-  transform: translateY(-2px);
   border-color: var(--tl-border-glow);
   box-shadow: var(--tl-shadow-md);
 }

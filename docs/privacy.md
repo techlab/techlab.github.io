@@ -1,9 +1,15 @@
 ---
 layout: general
 fullWidth: true
-title: Privacy Policy
+title: Privacy Policy | TechLaboratory
 description: Open-source components and practical software engineering resources for building better web applications.
-ads: false
+head:
+  - - meta
+    - name: description
+      content: Open-source components and practical software engineering resources for building better web applications.
+  - - meta
+    - name: keywords
+      content: wizard, stepper, multi-step, form, component, javascript, typescript, react, vue, smartwizard, open-source
 ---
 
 <div class="tl-md-container vp-doc">
