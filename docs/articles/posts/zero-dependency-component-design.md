@@ -1,4 +1,5 @@
 ---
+layout: article
 title: "Zero-Dependency Component Design: Lessons from 15 Years of Open Source"
 description: Why zero runtime dependencies is the ultimate superpower for long-lived frontend libraries and microfrontends.
 date: 2026-10-08

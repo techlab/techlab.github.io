@@ -106,7 +106,8 @@ defineProps<{
 .tl-farticle-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: .5rem;
   margin-bottom: 1rem;
 }
 

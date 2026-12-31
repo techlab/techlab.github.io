@@ -1,18 +1,42 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useData, withBase } from 'vitepress'
+import { useData, useRoute, withBase } from 'vitepress'
 import Breadcrumbs from '../global/Breadcrumbs.vue'
+import { data as articles } from '../../data/articles.data'
 
+const route = useRoute()
 const { frontmatter } = useData()
 
-const formattedDate = computed(() => {
-  if (!frontmatter.value.date) return ''
-  return new Date(frontmatter.value.date).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric'
-  })
+const currentArticle = computed(() => {
+  const currentPath = route.path.replace(/\.html$/, '').replace(/\/+$/, '')
+  return articles.find(a => a.url.replace(/\.html$/, '').replace(/\/+$/, '') === currentPath)
 })
+
+const tags = computed<string[]>(() => {
+  if (Array.isArray(frontmatter.value.tags) && frontmatter.value.tags.length > 0) {
+    return frontmatter.value.tags
+  }
+  return currentArticle.value?.tags || []
+})
+
+const title = computed(() => frontmatter.value.title || currentArticle.value?.title || '')
+const description = computed(() => frontmatter.value.description || currentArticle.value?.description || '')
+const featured = computed(() => frontmatter.value.featured || currentArticle.value?.featured || false)
+
+const author = computed(() => frontmatter.value.author || currentArticle.value?.author || '')
+
+const formattedDate = computed(() => {
+  if (frontmatter.value.date) {
+    return new Date(frontmatter.value.date).toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    })
+  }
+  return currentArticle.value?.formattedDate || ''
+})
+
+const readTime = computed(() => frontmatter.value.readTime || currentArticle.value?.readTime || '')
 </script>
 
 <template>
@@ -28,32 +52,55 @@ const formattedDate = computed(() => {
     </nav>
 
     <!-- Article body -->
-    <div class="tl-md-container tl-article-detail-wrap">
+    <div class="tl-container tl-article-detail-wrap">
       <article class="tl-article-main">
-        <!-- Article meta bar: author · date · tags -->
-        <div
-          v-if="frontmatter.author || frontmatter.date || frontmatter.tags"
-          class="tl-article-meta"
-        >
-          <span v-if="frontmatter.author" class="tl-art-meta-author">
-            {{ frontmatter.author }}
-          </span>
-          <span
-            v-if="frontmatter.author && (frontmatter.date || frontmatter.tags?.length)"
-            class="tl-art-meta-dot"
-          >·</span>
-          <span v-if="formattedDate" class="tl-art-meta-date">
-            {{ formattedDate }}
-          </span>
-          <template v-if="frontmatter.tags && frontmatter.tags.length">
-            <span class="tl-art-meta-dot">·</span>
+        <!-- Article header: tags, description, author · date · read time -->
+        <header v-if="tags.length || description || author || formattedDate || readTime" class="tl-article-header">
+          <!-- Tags at top -->
+          <div v-if="tags.length" class="tl-article-tags">
+            <span v-if="featured" class="tl-badge tl-badge-emerald">Featured</span>
+
             <span
-              v-for="tag in frontmatter.tags.slice(0, 3)"
+              v-for="tag in tags"
               :key="tag"
-              class="tl-badge tl-badge-blue tl-badge-sm"
+              class="tl-badge tl-badge-blue"
             >{{ tag }}</span>
-          </template>
-        </div>
+          </div>
+
+           <!-- Article title -->
+          <h1 v-if="title" class="tl-article-title" tabindex="-1">
+            {{ title }}
+          </h1>
+
+          <!-- Article description -->
+          <h2 v-if="description" class="tl-article-desc">
+            {{ description }}
+          </h2>
+
+          <!-- Meta bar: author · date · read time -->
+          <div
+            v-if="author || formattedDate || readTime"
+            class="tl-article-meta"
+          >
+            <span v-if="author" class="tl-art-meta-author">
+              {{ author }}
+            </span>
+            <span
+              v-if="author && (formattedDate || readTime)"
+              class="tl-art-meta-dot"
+            >·</span>
+            <span v-if="formattedDate" class="tl-art-meta-date">
+              {{ formattedDate }}
+            </span>
+            <span
+              v-if="formattedDate && readTime"
+              class="tl-art-meta-dot"
+            >·</span>
+            <span v-if="readTime" class="tl-art-meta-read">
+              {{ readTime }}
+            </span>
+          </div>
+        </header>
 
         <!-- Cover image -->
         <div v-if="frontmatter.cover" class="tl-article-cover-wrap">
@@ -129,7 +176,40 @@ const formattedDate = computed(() => {
 }
 
 .tl-article-main {
+  margin: 0 auto;
   width: 100%;
+}
+
+/* Article header */
+.tl-article-header {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--tl-border-subtle);
+}
+
+.tl-article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tl-article-desc {
+  font-size: 1.25rem;
+  line-height: 1.65;
+  color: var(--tl-text-secondary);
+  margin: 0 0 1.25rem;
+}
+
+.tl-article-title {
+    font-size: 2.25rem !important;
+    font-weight: 800 !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.03em !important;
+    color: var(--tl-text-primary) !important;
+    margin-top: 0 !important;
+    margin-bottom: 0.85rem !important;
 }
 
 /* Meta bar */
@@ -137,8 +217,7 @@ const formattedDate = computed(() => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 1.25rem;
+  gap: 0.5rem;
   font-size: 0.8125rem;
   font-family: var(--tl-font-mono);
   color: var(--tl-text-muted);
@@ -146,7 +225,7 @@ const formattedDate = computed(() => {
 
 .tl-art-meta-author {
   font-weight: 600;
-  color: var(--tl-text-secondary);
+  color: var(--tl-text-primary);
 }
 
 .tl-art-meta-dot {
@@ -156,7 +235,7 @@ const formattedDate = computed(() => {
 
 /* Cover image */
 .tl-article-cover-wrap {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
   border-radius: var(--tl-radius-lg);
   overflow: hidden;
   border: 1px solid var(--tl-border);
@@ -169,8 +248,9 @@ const formattedDate = computed(() => {
   display: block;
 }
 
-/* Article content */
+/* Remove extra horizontal padding added globally by .vp-doc in styles.css */
 .tl-article-content {
-  margin-top: 1rem;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }
 </style>

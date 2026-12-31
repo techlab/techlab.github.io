@@ -1,4 +1,5 @@
 ---
+layout: article
 title: "Rebuilding Smart Wizard: From jQuery Plugin to Zero-Dependency TypeScript Core"
 description: An inside look at the technical architecture behind migrating a 12-year-old open-source library into a modern framework-agnostic stepper engine.
 date: 2026-10-15
